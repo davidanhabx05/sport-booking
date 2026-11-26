@@ -4,8 +4,6 @@
 
 **Xây dựng hệ thống đặt sân thể thao trực tuyến sử dụng Spring Boot và ReactJS theo kiến trúc RESTful Client–Server cho các cụm sân vừa và nhỏ tại Hà Nội**
 
-Phân tích theo công thức `[Hành động] + [Sản phẩm/Hệ thống] + [Công nghệ cốt lõi] + [Đối tượng/Phạm vi]`:
-
 | Thành phần | Nội dung |
 |---|---|
 | Hành động | Xây dựng |
@@ -13,12 +11,6 @@ Phân tích theo công thức `[Hành động] + [Sản phẩm/Hệ thống] + [
 | Công nghệ cốt lõi | Spring Boot 3 (Java 21), ReactJS, MySQL, JWT, Docker – kiến trúc RESTful Client–Server, backend phân tầng |
 | Đối tượng / Phạm vi | Các cụm sân pickleball, cầu lông, bóng đá mini, tennis vừa và nhỏ tại Hà Nội |
 
-Các cách đặt tên khác (chọn 1 nếu thầy muốn ngắn hơn):
-
-- Phát triển website đặt sân và ghép kèo thể thao sử dụng Spring Boot, ReactJS và MySQL cho các cụm sân tại Hà Nội
-- Xây dựng ứng dụng web quản lý và đặt lịch sân thể thao tích hợp thanh toán VNPay/MoMo sử dụng Java Spring Boot và ReactJS
-
----
 
 ## 1. Chức năng
 
@@ -47,7 +39,7 @@ Các cách đặt tên khác (chọn 1 nếu thầy muốn ngắn hơn):
 - Tất cả quyền của chủ sân trên mọi cụm sân
 - Quản lý người dùng: đổi vai trò, khoá / mở khoá tài khoản
 
-## 2. Điểm kỹ thuật nổi bật (nên trình bày khi bảo vệ)
+## 2. Chức năng chính cốt lõi và bài toán của nhóm
 
 1. **Chống đặt trùng (double-booking)** khi nhiều người đặt cùng lúc: khoá bi quan `SELECT ... FOR UPDATE` trên dòng `courts`, kiểm tra chồng giờ trong cùng transaction rồi mới lưu. Có test 10 luồng đặt đồng thời cùng khung giờ → chỉ đúng 1 đơn thành công (`BookingServiceTest.concurrentBookingsOnlyOneSucceeds`).
 2. **Giữ chỗ có thời hạn**: đơn `PENDING_PAYMENT` chiếm sân trong 10 phút; job `@Scheduled` mỗi phút chuyển đơn quá hạn sang `EXPIRED` để giải phóng sân.
