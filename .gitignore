@@ -17,3 +17,7 @@ frontend/dist/
 
 # Env
 .env
+
+#Docker
+docker*
+docker-compose.yml
